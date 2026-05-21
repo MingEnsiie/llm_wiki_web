@@ -46,7 +46,7 @@ screen on unsupported browsers.
 ## Quick start
 
 ```bash
-git clone <repo> llm_wiki_cloud
+git clone https://github.com/MingEnsiie/llm_wiki_web.git llm_wiki_cloud
 cd llm_wiki_cloud
 npm install
 npm run dev      # Vite dev server on http://localhost:1420
@@ -67,6 +67,10 @@ Then in the browser:
    **Lint**, kick off **Deep Research** — exactly like the desktop edition.
 
 ## Deploy as a static site
+
+The repository includes a GitHub Pages workflow at
+`.github/workflows/deploy.yml`. Every push to `main` runs typecheck, tests, and
+build, then publishes `dist/` through GitHub Pages.
 
 ```bash
 npm run build              # outputs dist/
@@ -154,6 +158,40 @@ my-wiki/
 Browser-side state — chat history, settings, ingest queue, vector index
 — lives in IndexedDB under the origin you served the app from. Use
 **Settings → Export** if you want to back it up.
+
+## Phase 2 — Study features
+
+Beyond the wiki itself, the cloud edition ships a study workflow geared at
+turning your raw sources into long-term mastery.
+
+- **Overview page** is now the default landing view. It shows a left rail of
+  *courses* and, on the right, every source in the vault — filtered by the
+  course you click.
+- **Courses** are a lightweight grouping above the file system. A source
+  belongs to zero or more courses by way of a `course:` array in its
+  frontmatter, plus a project-level registry at
+  `.llm-wiki/courses.json` (slug, display name, color).
+- **Annotations** live next to each source under `.llm-wiki/annotations/`.
+  You can create them three ways:
+  - Free-hand **ink** on top of a PDF, classified into *important / wrong /
+    note* by gesture (triangle / cross / lasso) or forced via the toolbar.
+  - **Image vision** — drop a screenshot of a textbook page and the LLM
+    extracts the underlined / circled regions as annotations.
+  - **PDF import** — pull existing highlights and sticky notes out of a PDF
+    in one click.
+- **Mindmap** — for any concept page, the *Mindmap* tab generates a
+  [markmap](https://markmap.js.org/) outline via the LLM (cached on disk).
+  Clicking a node that resolves to a wiki page jumps you to it.
+- **Flashcards & Mastery** — *Flashcards* tab generates Q/A cards from a
+  concept page, schedules reviews with a small SM-2-ish algorithm, and
+  surfaces the most-due concepts in a Mastery panel.
+- **USER.md auto-append** — newly mastered cards and dismissed wrong
+  annotations get summarized into your project's `USER.md` so the LLM
+  remembers what you've actually learned across sessions.
+
+All Phase 2 features run fully in the browser — no server, no extra
+backend. Heavy modules (markmap, pdf.js, the flashcard view) are
+code-split so the first paint stays small.
 
 ## License
 

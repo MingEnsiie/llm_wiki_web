@@ -8,6 +8,7 @@
 import { useWikiStore } from "@/stores/wiki-store"
 import { enqueueIngest } from "./ingest-queue"
 import { listDirectory, writeFile, createDirectory } from "@/commands/fs"
+import { applyActiveCourse, serializeFrontmatter } from "@/lib/source-frontmatter"
 import { hasUsableLlm } from "@/lib/has-usable-llm"
 
 let started = false
@@ -78,15 +79,12 @@ async function handleClip(clip: ClipPayload): Promise<void> {
   const dir = `${project.path}/raw/web-clips`
   await createDirectory(dir).catch(() => {})
   const filePath = `${dir}/${filename}`
-  const body = [
-    "---",
-    `title: ${JSON.stringify(clip.title || "")}`,
-    `url: ${JSON.stringify(clip.url || "")}`,
-    `clipped_at: ${new Date().toISOString()}`,
-    "---",
-    "",
-    clip.content || "",
-  ].join("\n")
+  const fm = applyActiveCourse({
+    title: clip.title || "",
+    url: clip.url || "",
+    clipped_at: new Date().toISOString(),
+  })
+  const body = serializeFrontmatter(fm) + "\n" + (clip.content || "")
   await writeFile(filePath, body)
 
   try {

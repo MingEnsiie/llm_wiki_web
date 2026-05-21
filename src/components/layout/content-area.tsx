@@ -6,6 +6,8 @@ import { ReviewView } from "@/components/review/review-view"
 import { LintView } from "@/components/lint/lint-view"
 import { SearchView } from "@/components/search/search-view"
 import { GraphView } from "@/components/graph/graph-view"
+import { OverviewPage } from "@/components/overview/overview-page"
+import { StudyPage } from "@/components/study/study-page"
 
 export function ContentArea() {
   const activeView = useWikiStore((s) => s.activeView)
@@ -23,6 +25,10 @@ export function ContentArea() {
       return <SearchView />
     case "graph":
       return <GraphView />
+    case "overview":
+      return <OverviewPage />
+    case "study":
+      return <StudyPage />
     default:
       return <ChatPanel />
   }

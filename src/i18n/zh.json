@@ -4,8 +4,10 @@
     "subtitle": "用 LLM 构建和维护你的个人知识库"
   },
   "nav": {
+    "overview": "总览",
     "wiki": "Wiki",
     "sources": "原始资料",
+    "study": "学习",
     "search": "搜索",
     "graph": "关系图",
     "lint": "检查",
@@ -232,6 +234,105 @@
     "noProject": "未打开项目"
   },
   "time": {
+    "justNow": "刚刚",
+    "minutesAgo": "{{count}} 分钟前",
+    "hoursAgo": "{{count}} 小时前",
+    "daysAgo": "{{count}} 天前"
+  },
+  "course": {
+    "title": "课程",
+    "new": "新建课程",
+    "newTitle": "创建课程",
+    "name": "名称",
+    "namePlaceholder": "例如：线性代数",
+    "color": "颜色",
+    "slugPreview": "标识",
+    "slugInvalid": "名称必须至少包含一个字母或数字",
+    "slugExists": "已存在同名标识的课程",
+    "nameRequired": "请填写名称",
+    "create": "创建",
+    "cancel": "取消",
+    "delete": "删除课程",
+    "confirmDelete": "再次点击以删除",
+    "empty": "还没有课程——创建一个来整理你的资料",
+    "allSources": "全部资料",
+    "allSourcesHint": "显示所有资料，不按课程过滤",
+    "noSources": "此知识库暂无资料",
+    "noSourcesInCourse": "此课程下暂无资料",
+    "sourceCount": "{{count}} 份资料",
+    "sourceCount_plural": "{{count}} 份资料",
+    "assign": "标记到课程",
+    "refresh": "刷新"
+  },
+  "study": {
+    "tabs": {
+      "canvas": "画布",
+      "mindmap": "思维导图",
+      "flashcards": "卡片"
+    },
+    "toolbar": {
+      "pen": "画笔（自动识别）",
+      "markImportant": "标记重要（三角形）",
+      "markWrong": "标记错误（叉）",
+      "lassoNote": "套索备注",
+      "eraser": "橡皮擦",
+      "clearStrokes": "清除未提交笔迹"
+    },
+    "import": {
+      "image": "导入图片批注",
+      "pdf": "导入 PDF 注释"
+    },
+    "kind": {
+      "important": "重要",
+      "wrong": "错误",
+      "note": "备注"
+    },
+    "list": {
+      "title": "标注列表",
+      "empty": "还没有标注 —— 在页面上绘制以创建。",
+      "delete": "删除标注"
+    },
+    "empty": {
+      "noSource": "请选择资料以开始学习。",
+      "noConcept": "未选择概念页。"
+    },
+    "loading": "加载中…",
+    "comingSoon": "即将推出",
+    "pdf": {
+      "error": "PDF 加载失败",
+      "loading": "正在加载 PDF…"
+    }
+  },
+  "mindmap": {
+    "regenerate": "重新生成",
+    "generating": "生成中…",
+    "pickConcept": "请先选择一个概念页以查看思维导图。",
+    "error": "思维导图错误"
+  },
+  "flashcards": {
+    "generate": "生成卡片",
+    "regenerate": "继续生成",
+    "empty": "还没有卡片 —— 点击「生成」开始创建。",
+    "startSession": "开始学习",
+    "endSession": "返回卡片列表",
+    "reveal": "显示答案",
+    "mastered": "已掌握",
+    "notYet": "未掌握",
+    "delete": "删除",
+    "edit": "编辑",
+    "front": "正面",
+    "back": "背面",
+    "count": "{{count}} 张卡片",
+    "sessionDone": "本轮完成！",
+    "noCardsProduced": "未生成卡片",
+    "save": "保存",
+    "cancelEdit": "取消"
+  },
+  "mastery": {
+    "title": "掌握度",
+    "empty": "暂无复习记录。",
+    "lastReviewed": "上次复习",
+    "never": "从未",
     "justNow": "刚刚",
     "minutesAgo": "{{count}} 分钟前",
     "hoursAgo": "{{count}} 小时前",

@@ -4,8 +4,10 @@
     "subtitle": "Build and maintain your personal knowledge base with LLMs"
   },
   "nav": {
+    "overview": "Overview",
     "wiki": "Wiki",
     "sources": "Sources",
+    "study": "Study",
     "search": "Search",
     "graph": "Graph",
     "lint": "Lint",
@@ -236,5 +238,104 @@
     "minutesAgo": "{{count}} min ago",
     "hoursAgo": "{{count}} h ago",
     "daysAgo": "{{count}} d ago"
+  },
+  "course": {
+    "title": "Courses",
+    "new": "New course",
+    "newTitle": "Create course",
+    "name": "Name",
+    "namePlaceholder": "e.g. Linear Algebra",
+    "color": "Color",
+    "slugPreview": "slug",
+    "slugInvalid": "Name must contain at least one letter or digit",
+    "slugExists": "A course with this slug already exists",
+    "nameRequired": "Name is required",
+    "create": "Create",
+    "cancel": "Cancel",
+    "delete": "Delete course",
+    "confirmDelete": "Click again to delete",
+    "empty": "No courses yet — create one to organize your sources",
+    "allSources": "All sources",
+    "allSourcesHint": "Show every source, regardless of course",
+    "noSources": "No sources in this vault",
+    "noSourcesInCourse": "No sources tagged with this course yet",
+    "sourceCount": "{{count}} source",
+    "sourceCount_plural": "{{count}} sources",
+    "assign": "Assign to course",
+    "refresh": "Refresh"
+  },
+  "study": {
+    "tabs": {
+      "canvas": "Canvas",
+      "mindmap": "Mindmap",
+      "flashcards": "Flashcards"
+    },
+    "toolbar": {
+      "pen": "Pen (auto-classify)",
+      "markImportant": "Mark important (triangle)",
+      "markWrong": "Mark wrong (cross)",
+      "lassoNote": "Lasso note",
+      "eraser": "Eraser",
+      "clearStrokes": "Clear pending strokes"
+    },
+    "import": {
+      "image": "Import image annotations",
+      "pdf": "Import PDF annotations"
+    },
+    "kind": {
+      "important": "Important",
+      "wrong": "Wrong",
+      "note": "Note"
+    },
+    "list": {
+      "title": "Annotations",
+      "empty": "No annotations yet — draw on the page to create one.",
+      "delete": "Delete annotation"
+    },
+    "empty": {
+      "noSource": "Select a source to start studying.",
+      "noConcept": "No concept selected."
+    },
+    "loading": "Loading…",
+    "comingSoon": "Coming soon",
+    "pdf": {
+      "error": "PDF error",
+      "loading": "Loading PDF…"
+    }
+  },
+  "mindmap": {
+    "regenerate": "Regenerate",
+    "generating": "Generating…",
+    "pickConcept": "Pick a concept first to see its mindmap.",
+    "error": "Mindmap error"
+  },
+  "flashcards": {
+    "generate": "Generate flashcards",
+    "regenerate": "Generate more",
+    "empty": "No flashcards yet — click \"Generate\" to create some.",
+    "startSession": "Start study session",
+    "endSession": "Back to deck",
+    "reveal": "Reveal",
+    "mastered": "Mastered",
+    "notYet": "Not yet",
+    "delete": "Delete",
+    "edit": "Edit",
+    "front": "Front",
+    "back": "Back",
+    "count": "{{count}} card(s)",
+    "sessionDone": "Session complete!",
+    "noCardsProduced": "No cards produced",
+    "save": "Save",
+    "cancelEdit": "Cancel"
+  },
+  "mastery": {
+    "title": "Mastery",
+    "empty": "No reviews yet.",
+    "lastReviewed": "Last reviewed",
+    "never": "never",
+    "justNow": "just now",
+    "minutesAgo": "{{count}} min ago",
+    "hoursAgo": "{{count}} hour(s) ago",
+    "daysAgo": "{{count}} day(s) ago"
   }
 }
