@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LLM Wiki Clipper Options</title>
+    <style>
+      body { font-family: system-ui; padding: 18px; min-width: 360px; }
+      label { display: block; margin: 12px 0 4px; font-size: 13px; color: #444; }
+      input { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+      button { margin-top: 14px; padding: 8px 14px; }
+      .hint { font-size: 12px; color: #777; margin-top: 4px; }
+      .ok { color: #1a7f37; }
+    </style>
+  </head>
+  <body>
+    <h2>LLM Wiki Clipper</h2>
+    <label>Web App URL (origin + path)</label>
+    <input id="appUrl" placeholder="https://example.com/llm_wiki_cloud/" />
+    <p class="hint">
+      Open the LLM Wiki Cloud Web App once and the extension will register
+      it automatically. You can override the auto-detected URL here.
+    </p>
+    <button id="save">Save</button>
+    <span id="status"></span>
+
+    <script>
+      const KEY = "llmwiki:app-url";
+      const $ = (s) => document.querySelector(s);
+      chrome.storage.local.get(KEY).then((r) => {
+        $("#appUrl").value = r[KEY] || "";
+      });
+      $("#save").addEventListener("click", async () => {
+        await chrome.storage.local.set({ [KEY]: $("#appUrl").value.trim() });
+        $("#status").textContent = "✓ saved";
+        $("#status").className = "ok";
+      });
+    </script>
+  </body>
+</html>
